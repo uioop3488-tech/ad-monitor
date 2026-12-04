@@ -262,7 +262,7 @@ function go(v,f){
   setRange(f.from||'',f.to||'');$('#fDur').value=f.dur||'';$('#dMin').value='';$('#dMax').value='';
   if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);
   route();
-  const n=document.querySelector('.layout');if(n&&n.getBoundingClientRect().top<0)n.scrollIntoView({block:'start'});
+  if(!f.noScroll)jump();
 }
 function route(){
   const h=location.hash.slice(1);
@@ -294,7 +294,8 @@ document.addEventListener('click',e=>{
   const m=e.target.closest('button.more');if(m){const cp=m.previousElementSibling;cp.classList.toggle('open');m.textContent=cp.classList.contains('open')?'접기':'더 보기';return}
   const st=e.target.closest('button.star');if(st){const id=st.dataset.fav;FAV.has(id)?FAV.delete(id):FAV.add(id);saveFav();st.setAttribute('aria-pressed',FAV.has(id));st.textContent=FAV.has(id)?'★':'☆';const n=document.querySelector('nav.tabs a[data-v=fav] .n');if(n)n.textContent=FAV.size;if(view==='fav')renderAds();return}
   const g=e.target.closest('[data-go]');if(g){go(g.dataset.go,g.dataset);return}
-  if(e.target.closest('#reset')){go(view,{});return}
+  if(e.target.closest('#reset')){go(view,{noScroll:1});return}
+  const h=e.target.closest('a[href^="#"]');if(h&&!e.ctrlKey&&!e.metaKey){e.preventDefault();const v=h.getAttribute('href').slice(1);if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);route();jump();return}
 });
 ['#fBrand','#fAppeal','#fFmt','#fSort'].forEach(s=>$(s).addEventListener('change',renderAds));
 function kst(d){return new Date(d.getTime()+9*3600e3).toISOString().slice(0,10)}
@@ -311,6 +312,7 @@ $('#fDur').addEventListener('change',()=>{$('#dMin').value='';$('#dMax').value='
 markQd();
 $('#fQ').addEventListener('input',renderAds);
 addEventListener('hashchange',route);
+function jump(){const n=document.querySelector('.layout');if(!n)return;const y=n.getBoundingClientRect().top+scrollY-12;scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
 (async()=>{
   try{const r=await fetch('data/ads.json');D=await r.json();}catch(e){$('#headline').textContent='데이터를 불러오지 못했습니다';return}
   try{const r=await fetch('data/insights.json');if(r.ok)INS=await r.json();}catch(e){}
