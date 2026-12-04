@@ -1,0 +1,21 @@
+[
+ {"key":"zeroid","name":"제로이드","page_id":"1386011334991090","group":"자사"},
+ {"key":"laroche","name":"라로슈포제","page_id":"1461512957414598","group":"더모코스메틱"},
+ {"key":"avene","name":"아벤느","page_id":"337736906308493","group":"더모코스메틱"},
+ {"key":"bioderma","name":"바이오더마","page_id":"120786344691783","group":"더모코스메틱"},
+ {"key":"cetaphil","name":"세타필","page_id":"308086165901117","group":"더모코스메틱"},
+ {"key":"aestura","name":"에스트라","page_id":"173272352722855","group":"더모코스메틱","recommended":true},
+ {"key":"illiyoon","name":"일리윤","page_id":"990202821041886","group":"더모코스메틱","recommended":true},
+ {"key":"drg","name":"닥터지","page_id":"179933908721598","group":"더모코스메틱","recommended":true},
+ {"key":"cellfusionc","name":"셀퓨전씨","page_id":"537661656386246","group":"더모코스메틱","recommended":true},
+ {"key":"easydew","name":"이지듀","page_id":"105629624431708","group":"더모코스메틱","recommended":true},
+ {"key":"cnp","name":"CNP 차앤박","page_id":"328251857242771","group":"더모코스메틱","recommended":true},
+ {"key":"roundlab","name":"라운드랩","page_id":"109434713091763","group":"올리브영 상위"},
+ {"key":"medicube","name":"메디큐브","page_id":"253332005052281","group":"올리브영 상위"},
+ {"key":"dalba","name":"달바","page_id":"1247980151898888","group":"올리브영 상위"},
+ {"key":"biodance","name":"바이오던스","page_id":"101913725527267","group":"올리브영 상위"},
+ {"key":"bringgreen","name":"브링그린","page_id":"1986401748066907","group":"올리브영 상위"},
+ {"key":"numbuzin","name":"넘버즈인","page_id":"1949877241795754","group":"올리브영 상위"},
+ {"key":"manyo","name":"마녀공장","page_id":"171453483320556","group":"올리브영 상위"},
+ {"key":"anua","name":"아누아","page_id":"2140265925994715","group":"올리브영 상위"}
+]
