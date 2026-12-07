@@ -80,6 +80,7 @@ button.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-colo
 .ph .none{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:13px;text-align:center;padding:10px}
 .days{position:absolute;left:8px;top:8px;background:var(--ink);color:var(--bg);font-weight:600;font-size:13px;padding:3px 8px;border-radius:4px;white-space:nowrap}
 .days.long{background:var(--r);color:#fff}
+.lk{display:inline-flex;gap:10px;flex-wrap:wrap}
 .days.past{background:#6b7280;color:#fff}
 .card.past .ph img{filter:grayscale(.55);opacity:.85}
 .fmt{position:absolute;right:8px;bottom:8px;background:#000000a0;color:#fff;font-size:12px;padding:3px 7px;border-radius:4px}
@@ -222,7 +223,7 @@ function card(a){
   <div class="cb"><div class="br"><button class="bn" data-go="all" data-brand="${esc(a.brand)}">${esc(b.name)}</button><span class="mute small">${esc(a.start)} 시작${isPast(a)?' · '+esc(a.last_seen.slice(5).replace('-','/'))+' 마지막 확인':''}</span></div>
   <div class="copy">${esc(a.body||a.title)}</div>${(a.body||'').length>90?'<button class="more">더 보기</button>':''}
   <div class="tags">${a.oy.filter(t=>OYK.includes(t)).map(t=>`<button class="tag oyt${t==='오특'?' ot':t==='올영라이브'?' lv':''}" data-go="${t==='오특'?'otuk':t==='올영라이브'?'oylive':'oysale'}">${esc(t)}</button>`).join('')}${a.appeals.map(t=>`<button class="tag" data-go="all" data-appeal="${esc(t)}">${esc(t)}</button>`).join('')}${a.creative.slice(1).map(t=>`<button class="tag c" data-go="all" data-fmt="${esc(t)}">${esc(t)}</button>`).join('')}</div>
-  <div class="foot"><span class="mute">${esc(a.cta||'')}${a.cta?' → ':''}${esc(a.dest)}${ver}</span><a href="${safeUrl(a.url)}" target="_blank" rel="noopener">${vid?'영상 보기':'라이브러리에서 보기'}</a></div></div></article>`;
+  <div class="foot"><span class="mute">${esc(a.cta||'')}${a.cta?' → ':''}${esc(a.dest)}${ver}</span><span class="lk">${SAVE&&IMG[a.brand]&&IMG[a.brand][a.id]?`<a href="images/${encodeURIComponent(a.brand)}/${encodeURIComponent(a.id)}.jpg" download="${esc((b.name||a.brand)+'_'+a.id)}.jpg">이미지 저장</a>`:''}<a href="${safeUrl(a.url)}" target="_blank" rel="noopener">${vid?'영상 보기':'라이브러리에서 보기'}</a></span></div></div></article>`;
 }
 function filtered(){
   const fb=$('#fBrand').value,fa=$('#fAppeal').value,ff=$('#fFmt').value,q=$('#fQ').value.trim().toLowerCase();
@@ -303,6 +304,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#reset')){go(view,{noScroll:1});return}
   const h=e.target.closest('a[href^="#"]');if(h&&!e.ctrlKey&&!e.metaKey){e.preventDefault();const v=h.getAttribute('href').slice(1);if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);route();jump();return}
 });
+const SAVE=/github\.io$|localhost/.test(location.hostname);
 function isPast(a){return !!(a.last_seen&&D.summary.today&&a.last_seen<D.summary.today)}
 ['#fBrand','#fAppeal','#fFmt','#fSort','#fLive'].forEach(s=>$(s).addEventListener('change',renderAds));
 function kst(d){return new Date(d.getTime()+9*3600e3).toISOString().slice(0,10)}
