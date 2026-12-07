@@ -30,7 +30,7 @@ function thumb(s) {
   // resume: keep brands already collected today (lets a run continue bit by bit)
   const outFile = path.join(outDir, 'raw', 'ads.json');
   let prev = null; try { prev = JSON.parse(fs.readFileSync(outFile, 'utf8')); } catch (e) {}
-  const sameDay = prev && prev.collected_at && prev.collected_at.slice(0, 10) === new Date().toISOString().slice(0, 10);
+  const sameDay = prev && prev.collected_at && (Date.now() - Date.parse(prev.collected_at)) < 12 * 3600e3; // 12시간 안이면 이어받기 (UTC 자정을 넘겨도 유지)
   const out = sameDay ? prev.ads : [], log = sameDay ? prev.log : [];
   const done = new Set(sameDay ? prev.done || [] : []);
   const { execFileSync } = require('child_process');
