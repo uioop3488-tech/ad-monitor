@@ -56,7 +56,7 @@ function thumb(s) {
   const isBeauty = a => (a.snapshot.page_categories || []).some(c => /beauty|cosmetic|skin|health|personal care|뷰티|화장품/i.test(c));
   for (const kw of (only.length ? [] : kws)) {
     if (done.has('kw:' + kw)) continue;
-    const f = await load(`https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=KR&q=${encodeURIComponent(kw)}&search_type=keyword_unordered&media_type=all`, true);
+    const f = await load(`https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=KR&q=${encodeURIComponent(kw.split('|')[0])}&search_type=keyword_unordered&media_type=${kw.split('|')[1] || 'all'}`, true);
     let n = 0;
     for (const a of f || []) {
       if (out.some(x => x.id === a.ad_archive_id)) continue;
